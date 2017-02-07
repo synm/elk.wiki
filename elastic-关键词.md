@@ -3,11 +3,17 @@ ES：
 * Cluster：几个有相同集群名称的节点（Node）
 * Shard：一个lucene index。每个index都会划分成几个shard。每个shard可能是主shard或者是一个副本(replica)。
 
-
+* analysis: 分析是将全文转化为项的过程。如FOO BAR、Foo-Bar、foo,bar可能会产生相同的结果——项foo和bar。这些项是实际存储在索引中的
 * Index：有点象数据库
 * Type：有点像表
 * Mapping对应数据库里的表定义。Mapping是对于index上每种type的定义
 * document：存储在Elastic中的主要实体叫文档（document）。用关系型数据库来类比的话，一个文档相当于数据库表中的一行记录。
+* ID: 文档的ID标识了一个文档。文档的index/type/id肯定是唯一的。如果没有ID被提供，那么它会被自动生成。（请参看routing）
+* field: 字段类似于关系数据库中的表中的列。
+* source field: 被索引的JSON文档默认地会存放在_source字段中，并且将被所有get和search请求返回。这给予你直接从搜索结果获取原始对象的能力.
+* term: 项是在ES中被索引的确切的值。项foo、Foo、FOO不是等价的。项（确切值）可以通过term查询而被搜索到。请查看文本（term）和分析（analysis）
+* text: 文本（或者全文）是一般的非结构化文本。文本默认地会被分析成项（term），项是直接存放在索引中的。
+
 
 
 在ES中创建索引时（就相当于创建一个数据库），ES会默认为这个数据库创建5个分片，这5个分片都是主分片，每个分片又默认创建一个副本（replica)。当向这个数据库插入记录时，ES会根据内定规则，判断这个记录应该记录到哪个分片上。
@@ -19,3 +25,5 @@ TF-IDF
 TF：词频(Term Frequency)，
 IDF：逆向文件频率(inverse document frequency)
 TF-IDF是一种统计方法，用以评估一字词对于一个文件集或一个语料库中的其中一份文件的重要程度。字词的重要性随着它在文件中出现的次数成正比增加，但同时会随着它在语料库中出现的频率成反比下降。TF-IDF加权的各种形式常被搜索引擎应用，作为文件与用户查询之间相关程度的度量或评级。除了TF-IDF以外，因特网上的搜索引擎还会使用基于链接分析的评级方法，以确定文件在搜寻结果中出现的顺序。
+
+
