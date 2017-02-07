@@ -1,11 +1,13 @@
 ES：
 * Node：一个elasticsearch运行的实例，其实就是一个java进程。
 * Cluster：几个有相同集群名称的节点（Node）
+* Shard：一个lucene index。每个index都会划分成几个shard。每个shard可能是主shard或者是一个副本(replica)。
+
+
 * Index：有点象数据库
 * Type：有点像表
 * Mapping对应数据库里的表定义。Mapping是对于index上每种type的定义
-* Shard：一个lucene index。每个index都会划分成几个shard。每个shard可能是主shard或者是一个副本(replica)。
-* 文档：存储在Elastic中的主要实体叫文档（document）。用关系型数据库来类比的话，一个文档相当于数据库表中的一行记录。
+* document：存储在Elastic中的主要实体叫文档（document）。用关系型数据库来类比的话，一个文档相当于数据库表中的一行记录。
 
 
 在ES中创建索引时（就相当于创建一个数据库），ES会默认为这个数据库创建5个分片，这5个分片都是主分片，每个分片又默认创建一个副本（replica)。当向这个数据库插入记录时，ES会根据内定规则，判断这个记录应该记录到哪个分片上。
