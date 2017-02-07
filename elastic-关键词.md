@@ -3,6 +3,7 @@ ES：
 * Cluster：几个有相同集群名称的节点（Node）
 * Index：有点象数据库
 * Type：有点像表
+* Mapping对应数据库里的表定义。Mapping是对于index上每种type的定义
 * Shard：一个lucene index。每个index都会划分成几个shard。每个shard可能是主shard或者是一个副本(replica)。
 * 文档：存储在Elastic中的主要实体叫文档（document）。用关系型数据库来类比的话，一个文档相当于数据库表中的一行记录。
 
