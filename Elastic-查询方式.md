@@ -12,11 +12,18 @@ Compound query clauses `bool or dis_max`
 ## match 
 分词，命中一个或多个
 ## match_phrase
-分词，命中若干个才选中。通过slop参数调节少命中多少个也能出。
+分词，命中若干个才选中。通过slop参数调节间隔多少单词也算命中。
 ## multi_match
 多字段匹配，命中一个就可以。 需用参数调节命中score
 ## term
 完全匹配不分词. 字段mapping需要设置为不分词，才能匹配上。
+eg: 
+`"terms" : {
+  "country" : ["sg", "cn"],
+  "minimum" : 1 
+} 
+minimum: 最少命中其中几项
+`
 ## bool联合查询
 ### must 
 必须全满足
@@ -24,3 +31,20 @@ Compound query clauses `bool or dis_max`
 满足一个就行
 ### must_not
 必须不满足
+
+## query string
+支持lucene语法
+
+## prefix
+前缀查询
+## range
+限定from 和 to 范围查询
+eg:
+`"from": "now-2h", "to": "now+2d"`
+## more_like_this / fuzzy_like_this
+相似和模糊查询
+
+## multi_match
+多字段都满足
+
+# filter
