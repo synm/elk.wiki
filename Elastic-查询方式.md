@@ -48,3 +48,13 @@ eg:
 多字段都满足
 
 # filter
+## filter 检索 和query检索的区别
+filter BitSet 记录document 是否命中。可以通过加"_cache":true参数缓存这个BitSet。下次相同的filter查询直接从BitSet里找Document。
+
+## and / or filter
+
+## bool filter
+
+## exists / missing filter
+
+
