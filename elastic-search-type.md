@@ -2,7 +2,8 @@ query_then_fetch 默认方式
 先从shard里取排名评分等信息。排序后，再从shard里取实际数据。
 
 query_and_fetch
-一次从各个shard里取实际数据后，再排序
+一次从每个shard里，都取分页后结果。再汇总排序，取最后的页数。
+实际数据量是shards数量的倍
 
 dfs_query_then_fetch
 预查询每个shard，获取更准确的TF-IDF命中评分
